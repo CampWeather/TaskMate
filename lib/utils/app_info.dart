@@ -6,6 +6,9 @@ class AppInfo {
   static const version = '2.0.0';
   static const description =
       'Tools Project Manager untuk memantau pengerjaan tim';
-  static const developerName = 'Rilo Zidane Afrianta Tambunan';
-  static const developerNrp = '5053251048';
+  static const teamName = 'Gold Glory Gospel';
+  static const developers = [
+    (name: 'Yuwand Arteta Hydri Wahyu Putra', nrp: '5053251020'),
+    (name: 'Rilo Zidane Afrianta Tambunan', nrp: '5053251048'),
+  ];
 }

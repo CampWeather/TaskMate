@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/notification_service.dart';
 import '../data/task_repository.dart';
 import '../models/project.dart';
 import '../models/project_progress.dart';
@@ -269,6 +270,7 @@ class TaskViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       _tasks = await _repo.getAll();
+      await NotificationService.instance.syncDeadlines(_tasks);
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -293,6 +295,7 @@ class TaskViewModel extends ChangeNotifier {
       notifyListeners();
     }
     await _repo.updateStatus(task.id!, status);
+    await NotificationService.instance.syncDeadlines(_tasks);
   }
 
   /// Dihapus dari list lebih dulu agar Dismissible langsung hilang dari UI.
@@ -300,6 +303,7 @@ class TaskViewModel extends ChangeNotifier {
     _tasks.removeWhere((t) => t.id == id);
     notifyListeners();
     await _repo.delete(id);
+    await NotificationService.instance.syncDeadlines(_tasks);
   }
 
   Future<int> deleteCompleted() async {

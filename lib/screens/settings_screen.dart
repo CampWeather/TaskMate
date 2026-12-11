@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../data/notification_service.dart';
 import '../models/task.dart';
 import '../utils/app_info.dart';
 import '../viewmodels/task_viewmodel.dart';
@@ -78,6 +79,24 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
           const Divider(),
+          const _Header('Notifikasi'),
+          ListTile(
+            leading: const Icon(Icons.notifications_active_outlined),
+            title: const Text('Kirim pengingat deadline sekarang'),
+            subtitle: const Text(
+                'Jadwalkan pengingat otomatis & tampilkan ringkasan deadline'),
+            onTap: () async {
+              final messenger = ScaffoldMessenger.of(context);
+              await NotificationService.instance.syncDeadlines(taskVm.allTasks);
+              await NotificationService.instance
+                  .showDeadlineSummary(taskVm.allTasks);
+              messenger.showSnackBar(
+                const SnackBar(
+                    content: Text('Notifikasi pengingat deadline dikirim')),
+              );
+            },
+          ),
+          const Divider(),
           const _Header('Data'),
           ListTile(
             leading: const Icon(Icons.cleaning_services_outlined),
@@ -96,9 +115,11 @@ class SettingsScreen extends StatelessWidget {
             isThreeLine: true,
           ),
           const ListTile(
-            leading: Icon(Icons.person_outline),
-            title: Text(AppInfo.developerName),
-            subtitle: Text('NRP ${AppInfo.developerNrp}'),
+            leading: Icon(Icons.groups_outlined),
+            title: Text('Tim ${AppInfo.teamName}'),
+            subtitle: Text(
+                'Yuwand Arteta Hydri Wahyu Putra (5053251020)\nRilo Zidane Afrianta Tambunan (5053251048)'),
+            isThreeLine: true,
           ),
           const ListTile(
             leading: Icon(Icons.code),

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
+import 'data/notification_service.dart';
 import 'screens/main_shell.dart';
 import 'utils/app_theme.dart';
 import 'viewmodels/project_viewmodel.dart';
@@ -15,6 +16,7 @@ Future<void> main() async {
 
   final themeViewModel = ThemeViewModel();
   await themeViewModel.load();
+  await NotificationService.instance.init();
 
   runApp(TaskMateApp(themeViewModel: themeViewModel));
 }

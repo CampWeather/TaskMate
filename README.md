@@ -3,7 +3,10 @@
 Aplikasi Android berbasis **Flutter** bagi Project Manager untuk membagi tugas ke tim, mengelompokkan tugas per **divisi** dan **prioritas**, mengatur **jadwal dan deadline**, serta memantau **progres proyek**.
 Semua data disimpan secara lokal dengan **SQLite (sqflite)**. State dikelola dengan **Provider (pola MVVM)**, dan UI memakai **Material Design 3**.
 
-Pengembang: Rilo Zidane Afrianta Tambunan — NRP 5053251048
+Tim: **Gold Glory Gospel**
+Pengembang:
+- Yuwand Arteta Hydri Wahyu Putra — NRP 5053251020
+- Rilo Zidane Afrianta Tambunan — NRP 5053251048
 
 ---
 
@@ -148,7 +151,7 @@ created_at                     │                         │
 | MVVM dengan Provider (+3) | ✅ |
 | Grafik statistik (+2) | ✅ Dashboard & Detail Proyek |
 | Pencarian real-time (+2) | ✅ Halaman Tugas |
-| Notifikasi lokal (+2) | ✗ |
+| Notifikasi lokal (+2) | ✅ Pengingat deadline otomatis (`flutter_local_notifications`) |
 
 ---
 

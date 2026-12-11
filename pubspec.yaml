@@ -1,5 +1,5 @@
 name: taskmate
-description: TaskMate - Aplikasi Manajemen Tugas Mahasiswa (Flutter + SQLite + Provider).
+description: TaskMate PM - Aplikasi manajemen serta tracking Task Group yang fleksibel beserta prioritas tugas dan grafik progres (Flutter + SQLite + Provider).
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -17,6 +17,8 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   material_ui: any
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
